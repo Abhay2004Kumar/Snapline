@@ -7,12 +7,13 @@ export async function start(uri:string,stop?:()=>Promise<unknown>){
   const store=database(uri);
   try{
     await store.setup();
-    const server=createApp(store,settings).listen(settings.port,"127.0.0.1");
+    const host=process.env.RENDER==="true"?"0.0.0.0":"127.0.0.1";
+    const server=createApp(store,settings).listen(settings.port,host);
     await new Promise<void>((resolve,reject)=>{
       server.once("listening",resolve);
       server.once("error",reject);
     });
-    console.log("After You API running on loopback port",settings.port,"for",settings.group);
+    console.log("After You API listening on",host,settings.port,"for",settings.group);
     const shutdown=()=>server.close(async()=>{await store.close();await stop?.();});
     process.once("SIGTERM",shutdown);
     process.once("SIGINT",shutdown);
