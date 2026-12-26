@@ -1,0 +1,32 @@
+.pilot{background:radial-gradient(ellipse at 80% 0,#35271e66,transparent 48%),#0b0e0d;min-height:100svh;padding:26px max(5vw,(100vw - 1280px)/2) 70px;color:#f4e7d1}
+.pilot header,.pilot form,.pilot th,.pilot td,.pilot small,.pilot article span,.pilot [role=alert]{font:12px/1.6 var(--mono)}
+.pilot header{display:flex;align-items:center;justify-content:space-between;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #8f754754;padding-bottom:20px;margin-bottom:44px;color:var(--gold)}
+.pilot header a{font:26px "Cormorant Garamond",serif;letter-spacing:.18em}
+.pilot .locked{width:min(570px,100%);margin:12vh auto;padding:clamp(21px,5vw,60px);border:1px solid #aa854e73;background:#151511}
+.pilot h1{font-size:clamp(54px,7vw,94px);text-transform:none;letter-spacing:-.036em;margin:18px 0 34px;padding:0;line-height:1}
+.pilot form{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 28px}
+.pilot label,.pilot input{width:100%;display:block}
+.pilot :is(select,input,button){border:1px solid #9d845b80;background:#14130f;padding:12px 18px}
+.pilot input{margin-top:8px}
+.pilot button{background:#e5bc83;color:#1f1710}
+.pilot button:hover{background:#ffe6c2}
+.pilot small{color:#cec1ab;display:block;margin-top:12px}
+.pilot [role=alert]{color:#ffb18d}
+.pilot .totals,.pilot .pair{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.pilot .pair{grid-template-columns:1fr 1fr}
+.pilot article{background:#171915;border:1px solid #a68a5238;padding:22px}
+.pilot strong{display:block;font-size:clamp(32px,4vw,62px);line-height:1.15;font-weight:400;color:var(--gold)}
+.pilot h2{font-size:40px;margin:36px 0 12px}
+.pilot h3{font-size:26px;border-bottom:1px solid #88704a66;padding-bottom:10px;margin-bottom:15px}
+.pilot article p{display:flex;justify-content:space-between;font-size:21px;text-transform:capitalize;margin-top:8px}
+.pilot b,.pilot em{color:var(--gold);font-weight:500}
+.pilot em{float:right}
+.pilot .ledger{overflow:auto}
+.pilot table{width:100%;white-space:nowrap;text-align:left}
+.pilot :is(td,th){padding:14px 10px;border-bottom:1px solid #ac987240}
+.pilot th{color:var(--gold)}
+.histogram>div{display:flex;align-items:center;gap:12px;font:12px var(--mono)}
+.histogram meter{width:100%;height:13px}
+.histogram meter::-webkit-meter-optimum-value{background:#d6ae6b}
+@media(max-width:900px){.pilot .totals{grid-template-columns:1fr 1fr}.pilot .pair{grid-template-columns:1fr}.pilot header{flex-wrap:wrap}}
+@media(max-width:550px){.pilot .totals{grid-template-columns:1fr}}

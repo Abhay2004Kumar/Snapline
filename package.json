@@ -1,0 +1,25 @@
+{
+  "name": "after-you",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "dev:all": "concurrently --kill-others --names API,WEB --prefix-colors cyan,yellow \"npm run api\" \"npm run dev --workspace apps/web -- --hostname 127.0.0.1 --port 3000\"",
+    "build": "npm run build --workspace apps/web",
+    "start": "npm run start --workspace apps/web",
+    "api": "npm run start --workspace apps/api",
+    "api:local": "npm run local --workspace apps/api",
+    "db:check": "npm run db:check --workspace apps/api",
+    "check:web": "npm run typecheck --workspace apps/web && npm run lint --workspace apps/web && npm run test --workspace apps/web",
+    "check:api": "npm run check --workspace apps/api",
+    "test:pilot": "npm run test:pilot --workspace apps/web",
+    "check": "npm run check:web && npm run check:api",
+    "test:e2e": "npm run test:e2e --workspace apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

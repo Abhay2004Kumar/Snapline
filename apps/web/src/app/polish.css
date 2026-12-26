@@ -1,0 +1,54 @@
+.loading-rail {display:flex;gap:28px;margin:5vh auto 1vh}
+.loading-rail i {height:11px;width:11px;border:1px solid #bf975d;transform:rotate(45deg);animation:waitbeat 2s infinite}
+.loading-rail i:nth-child(even){border-radius:50%}
+.loading-rail i:nth-child(2){animation-delay:.32s}
+.loading-rail i:nth-child(3){animation-delay:.64s}
+.loading-rail i:nth-child(4){animation-delay:.96s}
+@keyframes waitbeat {0%,36%,100% {background:transparent} 15% {background:#f6d191;box-shadow:0 0 17px #f6ce84}}
+.notice .load-note {font-style:italic;color:#c9ac85}
+.last-scene .beats {justify-content:center;margin:16px auto 0}
+.last-scene .guide {bottom:2vh;font-size:clamp(22px,3.6vh,34px)}
+.last-scene {background:linear-gradient(#07090bba,transparent 20%,transparent 68%,#070807f5)}
+.panel:has(.pause-tabs) {width:min(94vw,610px);padding:18px 32px;background:linear-gradient(150deg,#211911d9,#080909f2);border:1px solid #9d77404f}
+.panel:has(.pause-tabs) h2 {font-size:clamp(38px,6vh,64px);margin:4px 0 14px}
+.pause-tabs,.pause-links {display:flex;justify-content:center}
+.pause-tabs {margin-bottom:10px;gap:6px}
+.pause-tabs button {flex:1;padding:11px 4px;background:#b9975812;color:#dec195;font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.pause-tabs button[aria-pressed=true] {background:#e8c58f;color:#1b1511}
+.pause-links {gap:18px}
+.privacy,.spread .privacy {margin:14px 0 8px;max-width:470px;font:12px/1.48 var(--mono);color:#d1c4b1}
+.privacy label,.preferences .privacy label,.feedback label {display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:6px 0;color:var(--gold);cursor:pointer}
+.privacy input,.feedback input {accent-color:var(--gold);width:16px;height:16px}
+.door-story {margin-block:auto}
+.feedback form {padding:14px 0}
+.feedback :is(select,textarea) {margin-left:auto;background:#17130f;border:1px solid #776248;padding:7px;color:var(--ivory);max-width:65%}
+.feedback small {display:block;color:#dfd2be;font-size:12px;margin-bottom:8px}
+.feedback [role=alert]{display:block;color:#ffb4a0}
+.pause-links .secondary {margin:8px 0 0}
+.panel .bindings {padding:12px 0;gap:5px 16px;font-size:18px}
+.panel .sensitivity {margin:14px 0 24px}
+.preferences {text-align:left;padding:10px 0 18px;font-size:19px}
+.preferences label {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #b9966342}
+.preferences input {accent-color:#d4aa68;cursor:pointer}
+.preferences input[type=range] {margin-left:auto;min-width:65px;width:40%}
+.preferences input[type=checkbox] {width:19px;height:19px}
+.preferences select,.preferences output {font:12px var(--mono);color:#f0cf98}
+.preferences select {background:#241b12;border:1px solid #af865480;padding:8px}
+.preferences output {min-width:40px}
+.preferences p {margin:16px auto 6px;font-style:italic;line-height:1.25}
+.notebook {margin:18px auto 26px;padding:16px 22px;background:#221913;border-left:3px double #c89965;font-size:20px}
+.notebook p+p {margin-top:8px}
+.notebook .print {max-width:240px;margin:16px auto;padding:6px}
+.notebook figcaption {font-size:16px;padding:4px 0 0}
+.timing {color:#eac589;font:12px/1.5 var(--mono);border-block:1px solid #b78f605c;padding:10px 0}
+.timing summary {cursor:pointer}
+.timing div {display:flex;justify-content:space-between;padding-top:4px;color:#eddcc9}
+[data-large=true] :is(.guide-keys,.secondary,.primary,.label,.film button,.place button,.positions,.beats span,.bindings kbd,.path-keys button,.trail small) {font-size:14px;letter-spacing:.035em}
+[data-large=true] :is(.trail p,.response,.observation,.hand,.directions) {font-size:clamp(24px,3.5vh,34px)}
+[data-contrast=true] :is(.hud .guide,.trail,.panel,.station,.landing .door-story) {background:#070707f5;color:white}
+[data-contrast=true] :is(.trail,.door-story) {padding:12px 20px}
+[data-contrast=true] :is(.label,.trail small,.station .hand,.bindings kbd,.positions,.secondary) {color:#ffe3a1}
+[data-contrast=true] :is(.film button,.place button,.secondary,.primary) {border:1px solid #ffe4bf}
+[data-reduced=true] *,[data-reduced=true] *:before {animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.loading-rail i{animation:none}}
+@media(max-width:580px){.panel:has(.pause-tabs){padding:14px}.pause-tabs button{font-size:10px}.panel .bindings{font-size:16px}}

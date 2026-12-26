@@ -1,0 +1,66 @@
+.station {
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;overflow:auto;
+  color:var(--ivory);background:radial-gradient(ellipse at 50% 43%,#302019bc,#0d0c0bf5 73%,#080909);
+}
+.station::backdrop {background:#09070680;backdrop-filter:blur(5px)}
+.station[open]{display:flex}
+.station section {width:min(94%,1020px);margin:auto;text-align:center;padding:76px 0 42px}
+.station-nav {position:absolute;left:3vw;right:3vw;top:3vh;display:flex;justify-content:space-between}
+.station h2 {font-size:clamp(38px,7.7vh,88px);line-height:1.08;letter-spacing:-.035em;margin:.17em auto .24em}
+.station .hand,.reverse {font-size:clamp(21px,3.3vh,34px);font-style:italic;line-height:1.24;color:#f0d7b3}
+.station .hand {max-width:38em;margin:0 auto .85em}
+.station .response,.station .clue,.spread p:not(.hand,.positions) {font-size:clamp(18px,2.7vh,26px);line-height:1.32;margin:2.3vh auto}
+.station .clue {color:#efc889;font-style:italic}
+.actions,.station .beats {display:flex;gap:1.5rem;align-items:center;justify-content:center}
+.station .primary,.objective .primary {background:#1c1511ce}
+.station .primary:hover,.objective .primary:hover {background:#e0ba87}
+.objective>.primary {margin:9px 0 4px;padding:10px 18px;font-size:10px}
+.objective .path-keys {gap:8px}
+.objective .path-keys button {font-size:10px}
+.objective:before {inset:-85px -165px;background:radial-gradient(ellipse,#090706f5,#0e0908af 42%,transparent 72%)}
+.linen {width:min(100%,730px);margin:2.6vh auto;display:grid;grid-template-columns:repeat(4,1fr);padding:2vh 1vw;position:relative;
+  background:repeating-linear-gradient(44deg,#d6a67a08 0 1px,transparent 1px 4px),linear-gradient(97deg,#36231d,#654534 26%,#402b21 42%,#563829,#33231b);
+  box-shadow:0 20px 38px #0009,inset 0 2px 14px #cf985825;outline:1px dashed #bd916a66;outline-offset:-7px}
+.place {display:flex;align-items:center;flex-direction:column;gap:5px;padding:5px 0}
+.place+.place {border-left:1px solid #edc99e36}
+.place .label {color:#ffe1ad}
+.ring {display:grid;place-items:center;width:clamp(57px,10vh,104px);aspect-ratio:1;margin:1.6vh auto .4vh;border:4px ridge #b48c4b;border-radius:50%;
+  font-style:italic;font-size:clamp(19px,3vh,25px);background:#130e0c55;box-shadow:inset 0 3px 10px #120d09ae,0 3px 2px #0d090877}
+.ring.lifted {transform:translateY(-7px);border-color:#ebbd78;background:radial-gradient(ellipse at 40% 25%,#935f44,#442014);box-shadow:0 10px 10px #170d0a99,0 1px 2px #f9cd7a}
+.wrong .ring {border-color:#ff9884;box-shadow:0 0 18px #eb291ca3}
+.lit .ring {border-color:#fff2be;box-shadow:0 0 25px #ffc06c;background:#84592c}
+.place small,.place button,.film button,.positions {font:11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.place small {margin-bottom:1vh;color:#fae0ba}
+.place button,.film button {padding:9px 4px;width:80%;border:1px solid #c798684a;background:#1b100e75}
+.place button:hover,.film button:hover {border-color:#efc485}
+.place button[aria-pressed=true],.film button[aria-pressed=true]{background:#ecc184;color:#1a110c;border-color:#f6ce8b}
+.spread {display:grid;align-items:center;grid-template-columns:1.14fr 1fr;gap:5%;margin:4vh auto 2vh;text-align:left}
+.spread .hand {margin:1em auto;font-size:clamp(22px,3.5vh,34px)}
+.spread .primary {display:flex;margin:22px 0 0}
+.spread .secondary {margin:14px 8px 0 0;padding:10px 0}
+.print,.reverse {padding:14px;background:linear-gradient(123deg,#e8d4ad,#b9a786 64%,#d4c5a5);transform:rotate(-2deg);box-shadow:0 18px 50px #0009,inset 1px 1px 5px #ffedc188;position:relative}
+.print svg {display:block;width:100%;background:#372e24}
+.print figcaption {color:#4d3622;text-align:center;font-style:italic;font-size:clamp(17px,3vh,27px);padding:10px 0 0}
+.reverse {min-height:320px;padding:14%;color:#4b3125;display:grid;align-content:center;gap:20px}
+.reverse i {text-align:right}
+.positions {color:#dfbd84;margin-top:26px;text-align:center}
+.film {display:flex;gap:6px;margin:18px auto}
+.film button {flex:1;line-height:1.75;padding:10px 2px}
+@media(max-width:760px){
+  .spread {grid-template-columns:1fr;gap:16px;width:92%;text-align:center}
+  .spread .primary {margin-inline:auto}
+  .print {max-width:430px;margin:auto}
+  .place button,.place small,.place .label,.film button {font-size:9px;letter-spacing:0}
+  .place button {width:94%}
+  .station .primary {font-size:10px;padding:12px}
+  .station .actions {gap:10px}
+}
+@media(max-height:700px){
+  .station section {padding:48px 0 16px}
+  .station-nav {top:4px}
+  .ring {width:55px}
+  .place button {padding-block:6px}
+  .station h2 {font-size:42px}
+  .station .hand {font-size:22px}
+  .spread {margin-top:12px}
+}
