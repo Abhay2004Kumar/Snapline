@@ -261,3 +261,42 @@
  .snap .center-ui p{margin-bottom:16px}
  .snap .record{display:none}
 }
+
+.snap .learn,.snap .code-strip button{display:flex;align-items:center;gap:9px;color:#dceaff;font-size:12px;text-transform:uppercase;letter-spacing:.1em;min-height:44px}
+.snap .learn{margin-top:7px;text-shadow:0 2px 4px #000}
+.snap .learn:hover,.snap .code-strip button:hover{color:var(--ice)}
+.snap .sheet.lobby{z-index:4;top:50%;max-height:90dvh;overscroll-behavior:contain;scrollbar-color:#406084 #0a1225}
+.snap .lobby .run-label{padding-right:32px}
+.snap .lobby h2{margin:16px 0 8px;font-size:clamp(28px,7vw,40px)}
+.snap .lobby p{font-size:15px;margin:10px 0 16px}
+.snap .lobby label{display:grid;gap:6px;min-width:0;color:var(--ice);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.snap .lobby input{width:100%;min-width:0;height:46px;color:white;background:#101c35;border:1px solid #6986ab;border-radius:4px;font:600 16px monospace;letter-spacing:.07em;padding:0 12px;user-select:text}
+.snap .lobby input:focus{outline:2px solid var(--ice)}
+.snap .lobby button:disabled{opacity:.47;cursor:default}
+.snap .lobby .burn{margin-top:13px;width:98%}
+.snap .lobby .retry{margin-top:14px;min-height:36px;color:#bdcfe8}
+.snap .lobby [role=alert]{color:#ffb994;background:#ff5d301a;padding:10px 12px;margin:12px 0}
+.snap .join-row{margin-top:19px;padding-top:15px;border-top:1px solid #a6c5e93d;display:grid;grid-template-columns:1fr 45%;align-items:end;gap:14px}
+.snap .join-row .outline-btn{height:46px;padding:0 4px}
+.snap .code-strip,.snap .crew>div{display:flex;align-items:center;gap:10px}
+.snap .code-strip{justify-content:space-between;padding:6px 10px;background:#14263d;margin:16px 0 7px;border-left:3px solid var(--ice)}
+.snap .code-strip strong{font-size:clamp(20px,6vw,29px);letter-spacing:.11em;color:var(--ice);user-select:text}
+.snap .crew>div{padding:9px 2px;border-bottom:1px solid #b2dcff2e}
+.snap .crew b{flex:1;overflow-wrap:anywhere}
+.snap .crew em{color:var(--heat);text-transform:uppercase;font-style:normal;letter-spacing:.1em}
+.snap .crew span{color:var(--ice)}
+.snap .radar i.rider-dot{width:9px;height:9px;background:var(--ice);box-shadow:0 0 9px cyan;outline:1px solid white;outline-offset:2px}
+.snap .shield .role-tag{margin-top:7px;font-size:10px;color:#ffc994}
+.snap .ready{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:min(440px,86vw);padding:18px 12px 12px;display:grid;gap:8px;text-align:center;z-index:3;text-transform:uppercase;background:linear-gradient(90deg,transparent,#060c1bed 18% 82%,transparent);pointer-events:none;text-shadow:0 1px 5px black}
+.snap .ready b,.snap .ready strong{font:900 italic 36px Arial,sans-serif}
+.snap .ready b{color:var(--heat)}
+.snap .ready strong{color:var(--ice);font-size:48px}
+@media(max-width:420px){
+ .snap .launch .outline-btn svg{display:none}
+ .snap .code-strip button{font-size:10px;letter-spacing:.04em}
+ .snap .sheet.lobby{padding:18px 16px}
+}
+@media(max-height:540px){
+ .snap .learn{position:absolute;left:calc(100% + 14px);bottom:0;margin:0}
+ .snap .sheet.lobby{max-height:94dvh}
+}

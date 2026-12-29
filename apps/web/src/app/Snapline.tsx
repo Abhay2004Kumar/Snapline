@@ -1,9 +1,10 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {ArrowLeft,ArrowRight,ChevronRight,ChevronsRight,Keyboard,Pause,Volume2,VolumeX,X} from "lucide-react";
+import {ArrowLeft,ArrowRight,ChevronRight,ChevronsRight,Keyboard,Users,Pause,Volume2,VolumeX,X} from "lucide-react";
 import {Fullscreen} from "@/components/Fullscreen";
 import type {Engine,Hud} from "@/snapline/engine";
+import {RoomPanel} from "./RoomPanel";
 import {TouchRide} from "./TouchRide";
 import {stages} from "@/snapline/run";
 import "./snapline.css";
@@ -35,15 +36,22 @@ const pad=(n:number)=>String(n).padStart(2,"0");
 const hints=[["W / S","Accelerate / brake"],["A / D","Steer · or drag mouse"],["Space","Hold to draw, release to cut"],["Shift","Dash through drones"],["E","Jump · or right click"],["P / Esc","Pause / resume"]];
 const touchHints=[["Stick ↑ / ↓","Skate / brake and reverse"],["Stick ← / →","Steer"],["Cable","Hold to draw, release to cut"],["Dash","Burst through danger"],["Jump","Clear a shock ring"],["Ⅱ","Pause the run"]];
 function RunHud({hud,game}:{hud:Hud;game:React.RefObject<Engine|null>}){
+ const {pilot,online}=hud;
  return <>
-   <div className="run-info"><div><small>Drones</small><strong>{pad(hud.cuts)} <em>/ {hud.stage.target}</em></strong></div>
-   <div><small>Score</small><strong>{String(hud.score).padStart(5,"0")}</strong></div></div>
+   {online&&online.countdown>0&&<div className="ready">
+     <b>{pilot?"Drone":"Skater"}</b>
+     <span>{pilot?"Ram the skater or fire · Run down the clock":"Cut "+hud.stage.target+" drones in 60 seconds"}</span>
+     <strong>{online.countdown}</strong>
+   </div>}
+   <div className="run-info"><div><small>{online?"Cuts":"Drones"}</small><strong>{pad(hud.cuts)} <em>/ {hud.stage.target}</em></strong></div>
+   <div><small>{pilot?"Blaster":"Score"}</small><strong>{pilot?(hud.reload>0?hud.reload.toFixed(1):"RDY"):String(hud.score).padStart(5,"0")}</strong></div></div>
    <div className="shield" aria-label={hud.shield+" shield points"}>
      <small>{hud.collision?"Collision · −1 shield":pad(hud.level+1)+" / "+hud.stage.name}</small>
-     <div>Shield {Array.from({length:hud.stage.shield},(_,i)=><i key={i} className={i<hud.shield?"lit":""}/>)}</div>
+     <div>{pilot?"Rider":"Shield"} {Array.from({length:hud.stage.shield},(_,i)=><i key={i} className={i<hud.shield?"lit":""}/>)}</div>
+   {online&&<div className="role-tag" data-role={pilot?"drone":"skater"}>{pilot?"Drone":"Skater"} · {online.room?.code}</div>}
    </div>
-   {hud.immune>0&&<div className="strike" style={{opacity:Math.min(1,hud.immune**3)}}/>}
-   {hud.jumpNow?<div className="incoming">Jump now<small>Shock ring approaching</small></div>:hud.attack&&<div className="incoming">
+   {!pilot&&hud.immune>0&&<div className="strike" style={{opacity:Math.min(1,hud.immune**3)}}/>}
+   {pilot?(pilot.spawn>0?<div className="incoming">Relaunch · {pilot.spawn.toFixed(1)}s</div>:hud.charging?<div className="incoming">Charging · {hud.delay.toFixed(1)}s</div>:null):hud.jumpNow?<div className="incoming">Jump now<small>Shock ring approaching</small></div>:hud.attack&&<div className="incoming">
      {hud.attack==="pulse"?"Shock ring":hud.attack==="fan"?"Spread shot":"Incoming shot"} · {hud.delay.toFixed(1)}s
      <small>{hud.attack==="pulse"?"Jump over the ring":"Dodge the red line"+(hud.attack==="fan"?"s":"")}</small>
    </div>}
@@ -51,12 +59,14 @@ function RunHud({hud,game}:{hud:Hud;game:React.RefObject<Engine|null>}){
    <div className="drive"><b>{hud.speed}</b> KM/H <div className="dash-meter"><span style={{width:(1-hud.cool/2.4)*100+"%"}}/></div>
     <span className="key-only">{hud.cool>0?"Dash · "+hud.cool.toFixed(1):"Shift · dash ready"}</span></div>
    <div className="radar" aria-label="Drone radar">
-     {hud.contacts.map(d=><i key={d.id} className={d.charging?"charging":""} style={{left:50+d.x*.83+"%",top:50+d.z*.83+"%"}}/>)}
+     {hud.contacts.map(d=><i key={d.id} className={d.id===-1?"rider-dot":d.charging?"charging":""} style={{left:50+d.x*.83+"%",top:50+d.z*.83+"%"}}/>)}
    </div>
    <div className="play-tip">
+     {pilot?<span><b className="key-only">WASD fly · Space fire · E face rider · Shift dash</b><b className="touch-only">Fly · Fire · Turn to skater</b></span>:<>
      {hud.combo>1&&<strong>×{hud.combo} CHAIN</strong>}
      {hud.wire?<span>{hud.locked?"Release · "+hud.locked+" locked":"Drawing cable"}</span>:
        hud.stage.duration-hud.left<7?<span><b className="key-only">WASD to skate &nbsp; / &nbsp; Hold SPACE near drones · Release on cyan</b><b className="touch-only">Slide ↑ to skate · Hold Cable near drones</b></span>:null}
+     </>}
    </div>
    <TouchRide game={game} hud={hud}/>
  </>;
@@ -111,12 +121,14 @@ export default function Snapline(){
        </div>
        <div className="launch">
          <button className="burn" onClick={()=>game.current?.start()}><span>Start run</span><ChevronsRight/></button>
-         <button className="outline-btn" onClick={()=>game.current?.help()}><Keyboard/> Controls</button>
+         <button className="outline-btn" onClick={()=>game.current?.rooms()}><Users/> Multiplayer</button>
        </div>
+       <button className="learn" onClick={()=>game.current?.help()}><Keyboard size={17}/> Controls</button>
      </section>
      <div className="footkeys"><kbd>WASD</kbd>Skate <kbd>SPACE</kbd>Cable <kbd>SHIFT</kbd>Dash</div>
      {hud.best>0&&<div className="record">Best &nbsp; {hud.best.toLocaleString("en-US")}</div>}
    </>}
+   {hud&&mode==="rooms"&&<RoomPanel game={game} hud={hud}/>}
    {hud && play && <RunHud hud={hud} game={game}/>}
    {failed||mode==="lost"?<div className="center-ui"><h2>Graphics unavailable</h2><p>Enable WebGL 2 and hardware acceleration.</p><button className="burn" onClick={()=>location.reload()}>Retry</button></div>
    :!hud?<div className="center-ui"><Mark/><p>Loading Skybreak…</p></div>:null}
@@ -131,13 +143,13 @@ export default function Snapline(){
    </section>}
    {hud && (mode==="pause"||mode==="clear"||mode==="down"||mode==="timeout")&&<div className="center-ui">
      <div className="run-label">{number} &nbsp; / &nbsp; {stage.name}</div>
-     <h2>{mode==="pause"?"Paused":mode==="clear"?(next?"Level clear":"Final level clear"):mode==="down"?"Shields down":"Time’s up"}</h2>
+     <h2>{mode==="pause"?(hud.online?"Match live":"Paused"):mode==="clear"?(next?"Level clear":"Final level clear"):mode==="down"?"Shields down":"Time’s up"}</h2>
      <p>{hud.cuts} / {stage.target} drones &nbsp; · &nbsp; {hud.score} points</p>
      <div className="launch">
        <button className="burn" onClick={()=>mode==="pause"?game.current?.toggle():game.current?.start()}>{mode==="pause"?"Resume":next?"Next level":"Run again"}<ArrowRight/></button>
-       <button className="outline-btn" onClick={()=>game.current?.home()}><ArrowLeft/>Menu</button>
+       <button className="outline-btn" onClick={()=>game.current?.home()}><ArrowLeft/>{hud.online?"Leave":"Menu"}</button>
      </div>
-     {mode==="pause"&&<button className="retry" onClick={()=>game.current?.start()}>Restart run</button>}
+     {!hud.online&&mode==="pause"&&<button className="retry" onClick={()=>game.current?.start()}>Restart run</button>}
    </div>}
  </main>;
 }

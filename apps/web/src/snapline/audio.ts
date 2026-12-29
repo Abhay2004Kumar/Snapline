@@ -35,11 +35,11 @@ function cockpit(ctx:AudioContext){
   }
   const drive=resonator(),glide=resonator(),wire=resonator();
   let last=-1;
-  function update(r:Run){
+  function update(r:Run,pilotSpeed?:number){
     const t=ctx.currentTime;
     if(t-last<.04)return;
     last=t;
-    const speed=Math.min(1.5,Math.abs(r.speed)/17);
+    const speed=Math.min(1.5,Math.abs(pilotSpeed??r.speed)/17);
     const hz=114+41*speed+1.7*Math.sin(t*1.2);
     drive(hz,.024+.007*speed,t);
     glide(hz*2,.006+.009*speed,t);
@@ -78,6 +78,6 @@ export function audioRig(){
     if(awake && ctx.state==="suspended")void ctx.resume().catch(()=>{});
     output.gain.setTargetAtTime(awake?volume*.88:0,ctx.currentTime,awake?.086:.023);
   }
-  return {set,update:(r:Run)=>graph?.update(r),cue:(type:Effect,side:number)=>graph?.cue(type,side),
+  return {set,update:(r:Run,speed?:number)=>graph?.update(r,speed),cue:(type:Effect,side:number)=>graph?.cue(type,side),
     close(){void graph?.ctx.close().catch(()=>{});graph=undefined;}};
 }

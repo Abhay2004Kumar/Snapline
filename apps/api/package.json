@@ -1,23 +1,38 @@
 {
-  "name":"@after-you/api","version":"0.6.0","private":true,"type":"module",
-  "scripts":{
-    "start":"tsx src/server.ts",
-    "local":"tsx src/local.ts",
-    "check":"tsc --noEmit && vitest run",
-    "db:check":"tsx src/check.ts"
+  "name": "@after-you/api",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "rooms": "tsx src/rooms-local.ts",
+    "local": "tsx src/local.ts",
+    "check": "tsc --noEmit && vitest run",
+    "db:check": "tsx src/check.ts"
   },
-  "dependencies":{
-    "@after-you/contracts":"0.6.0",
-    "@prisma/orm-mongo":"8.0.1-ea.0",
-    "@prisma/orm-family-mongo":"8.0.1-ea.0",
-    "@prisma/orm-target-mongo":"8.0.1-ea.0",
-    "@prisma/orm-framework":"8.0.1",
-    "@prisma/orm-toolchain":"8.0.1",
-    "mongodb":"^7.0.0","temporal-polyfill":"^1.0.8",
-    "express":"5.3.0","cookie":"^1.0.2","tsx":"^4.21.0","express-rate-limit":"^8.2.1"
+  "dependencies": {
+    "@after-you/contracts": "0.6.0",
+    "@prisma/orm-family-mongo": "8.0.1-ea.0",
+    "@prisma/orm-framework": "8.0.1",
+    "@prisma/orm-mongo": "8.0.1-ea.0",
+    "@prisma/orm-target-mongo": "8.0.1-ea.0",
+    "@prisma/orm-toolchain": "8.0.1",
+    "cookie": "^1.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "^8.2.1",
+    "mongodb": "^7.0.0",
+    "temporal-polyfill": "^1.0.8",
+    "tsx": "^4.21.0",
+    "ws": "^8.23.4"
   },
-  "devDependencies":{
-    "@types/express":"^5","@types/node":"^22","@types/supertest":"^6","supertest":"^7.2.2",
-    "mongodb-memory-server-core":"10.4.3","typescript":"~5.9.3","vitest":"^4.1.0"
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "^22",
+    "@types/supertest": "^6",
+    "@types/ws": "^8.18.2",
+    "mongodb-memory-server-core": "10.4.3",
+    "supertest": "^7.2.2",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
   }
 }

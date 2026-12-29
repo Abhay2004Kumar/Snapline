@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  // The browser opens its socket directly to the public API origin.
+  env: {NEXT_PUBLIC_ROOM_ORIGIN:process.env.API_ORIGIN?new URL(process.env.API_ORIGIN).origin:""},
   devIndicators: false,
   reactStrictMode: true,
   async rewrites() {

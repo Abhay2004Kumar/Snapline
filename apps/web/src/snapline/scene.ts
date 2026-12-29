@@ -147,7 +147,11 @@ export function createScene(canvas:HTMLCanvasElement,mobile=false){
  }
  resize();
  const observer=new ResizeObserver(resize);observer.observe(canvas);
- function draw(r:Run,dt:number,preview:boolean,reset=false){
+ function draw(r:Run,dt:number,preview:boolean,reset=false,self?:number){
+   const aircraft=self?r.drones.find(d=>d.id===self&&d.pilot):undefined;
+   const pilot=aircraft?.pilot,view=aircraft??r;
+   const heading=pilot?.angle??r.angle;
+   const viewSpeed=pilot?.speed??r.speed;
    if(mobile&&!preview&&dt>0){
      const next=sample(dt);
      if(quality!==next){quality=next;resize();}
@@ -167,27 +171,28 @@ export function createScene(canvas:HTMLCanvasElement,mobile=false){
      camera.position.set(-1.61+.075*Math.sin(t*.31),thin?1.44:1.13,thin?26.2:24.24);
      focus.set(thin?.147:-camera.aspect*.725,thin?2.04:1.02,19.5);
    }else{
-     if(menu||reset){camYaw=r.angle;particles.length=0;shake=0;}
-     camYaw+=Math.atan2(Math.sin(r.angle-camYaw),Math.cos(r.angle-camYaw))*(1-Math.exp(-8*dt));
+     if(menu||reset){camYaw=heading;particles.length=0;shake=0;}
+     camYaw+=Math.atan2(Math.sin(heading-camYaw),Math.cos(heading-camYaw))*(1-Math.exp(-8*dt));
      const portrait=Math.max(0,Math.min(1,(1-camera.aspect)*1.9));
-     camera.fov=61+Math.abs(r.speed)*.28+portrait*16;
+     camera.fov=61+Math.abs(viewSpeed)*.28+portrait*16;
      const nx=Math.sin(camYaw),nz=-Math.cos(camYaw);
      const follow=5.25+portrait*1.13;
-     camera.position.set(r.x-nx*follow,2.65+r.y*.58+portrait*.92,r.z-nz*follow);
-     focus.set(r.x+nx*3,.84+r.y*.65,r.z+nz*3);
+     camera.position.set(view.x-nx*follow,2.65+(pilot ? .44 : r.y*.58)+portrait*.92,view.z-nz*follow);
+     focus.set(view.x+nx*3,pilot ? .73 : .84+r.y*.65,view.z+nz*3);
      camera.position.y+=shake*(random()-.5);
    }
    const clearTrails=menu!==preview||reset;
    menu=preview;shake*=Math.exp(-dt*9);
-   camera.lookAt(focus);camera.rotateZ(preview?-.035:-.04*r.lean);
+   const roll=preview?-.035:pilot?0:-.04*r.lean;
+   camera.lookAt(focus);camera.rotateZ(roll);
    camera.updateProjectionMatrix();camera.updateMatrixWorld();
-   streaks.visible=!preview && r.speed>19;
+   streaks.visible=!preview && viewSpeed>19;
    if(streaks.visible){
      streaks.position.copy(camera.position);streaks.quaternion.copy(camera.quaternion);
-     streaks.material.opacity=Math.min(.63,(r.speed-19)*.05);
+     streaks.material.opacity=Math.min(.63,(viewSpeed-19)*.05);
      for(let i=0;i<56;i++){
        const a=i*2.4,x=Math.cos(a)*4,y=Math.sin(a)*2.1;
-       const z=-2.5-(i*3.7-r.travel*.95+10000)%7;
+       const z=-2.5-(i*3.7-(pilot?t*24:r.travel)*.95+10000)%7;
        streakVertices.setXYZ(i*2,x,y,z);
        streakVertices.setXYZ(i*2+1,x,y,z-1.8);
      }
@@ -212,14 +217,14 @@ export function createScene(canvas:HTMLCanvasElement,mobile=false){
      const d=r.drones[i];
      // Shrink only the projected model between the camera and skater.
      // The marker stays full size and collision stays in the simulation.
-     const depth=d?(d.x-r.x)*Math.sin(camYaw)-(d.z-r.z)*Math.cos(camYaw):-3;
-     root.visible=!preview && depth> -2.6;
+     const depth=d?(d.x-view.x)*Math.sin(camYaw)-(d.z-view.z)*Math.cos(camYaw):-3;
+     root.visible=!preview && depth> -2.6 && (!d?.pilot?.spawn||d.id===self);
      if(!root.visible)return;
      root.position.set(d.x,0,d.z);
-     body.scale.setScalar(.39+.61*T.MathUtils.smoothstep(depth,-2.6,1.45));
+     body.scale.setScalar(d.id===self?1:.39+.61*T.MathUtils.smoothstep(depth,-2.6,1.45));
      body.position.y=1.03+.15*Math.sin(t*3+d.id);
      const aim=r.attack?.owner===d.id?r.attack:null;
-     body.rotation.y=aim?Math.PI-aim.angle:Math.atan2(r.x-d.x,r.z-d.z);
+     body.rotation.y=aim?Math.PI-aim.angle:d.pilot?Math.PI-d.pilot.angle:Math.atan2(r.x-d.x,r.z-d.z);
      const locked=caught(d,r.path,r);
      body.rotation.order="YXZ";
      body.rotation.z=.17*Math.sin(t*2.4+d.id);
@@ -228,7 +233,7 @@ export function createScene(canvas:HTMLCanvasElement,mobile=false){
      arc.scale.setScalar(locked?1.23+.11*Math.sin(t*11):1);
      base.scale.setScalar(locked?1.4:1);
      glow.material.opacity=aim?1.5+.4*Math.sin(t*21):.92;
-     const color=locked?0x4fffff:aim?0xff2066:0xff5017;
+     const color=locked?0x4fffff:aim?0xff2066:d.id===self?0xffd142:0xff5017;
      eye.color.setHex(color);glow.material.color.setHex(color);ground.material.color.setHex(color);
    });
    specks.count=0;
@@ -242,7 +247,7 @@ export function createScene(canvas:HTMLCanvasElement,mobile=false){
    }
    specks.instanceMatrix.needsUpdate=true;
    mirror.copy(camera);mirror.position.y*=-1;
-   mirror.lookAt(focus.x,-focus.y,focus.z);mirror.rotateZ(preview?.035:.04*r.lean);
+   mirror.lookAt(focus.x,-focus.y,focus.z);mirror.rotateZ(-roll);
    renderer.setRenderTarget(reflection);renderer.clear();renderer.render(city,mirror);renderer.render(objects,mirror);
    renderer.setRenderTarget(null);renderer.clear();renderer.render(city,camera);renderer.render(objects,camera);renderer.render(world,camera);
  }

@@ -1,3 +1,4 @@
+import {attachRooms} from "./rooms";
 import {createApp} from "./app";
 import {database} from "./db";
 import {config} from "./config";
@@ -14,7 +15,8 @@ export async function start(uri:string,stop?:()=>Promise<unknown>){
       server.once("error",reject);
     });
     console.log("After You API listening on",host,settings.port,"for",settings.group);
-    const shutdown=()=>server.close(async()=>{await store.close();await stop?.();});
+    const stopRooms=attachRooms(server,settings.origin);
+    const shutdown=()=>{stopRooms();server.close(async()=>{await store.close();await stop?.();});};
     process.once("SIGTERM",shutdown);
     process.once("SIGINT",shutdown);
   }catch{

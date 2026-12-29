@@ -1,1 +1,1 @@
-{"name":"@after-you/contracts","version":"0.6.0","private":true,"type":"module","exports":"./src/index.ts","dependencies":{"zod":"4.6.7"}}
+{"name":"@after-you/contracts","version":"0.6.0","private":true,"type":"module","exports":{".":"./src/index.ts","./run":"./src/run.ts","./room":"./src/room.ts"},"dependencies":{"zod":"4.6.7"}}

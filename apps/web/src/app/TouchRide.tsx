@@ -1,5 +1,5 @@
 import {useRef,type PointerEvent,type RefObject} from "react";
-import {ArrowUp,ChevronsRight,Scissors} from "lucide-react";
+import {Crosshair,ArrowUp,ChevronsRight,Scissors} from "lucide-react";
 import type {Engine,Hud} from "@/snapline/engine";
 import {stickAxes} from "@/snapline/mobile";
 
@@ -41,16 +41,19 @@ function Action({game,code,label,hud}:{game:Game;code:string;label:string;hud:Hu
     game.current?.key(code,false);
   }
   const cable=code==="Space",dash=code==="ShiftLeft";
-  const cooling=dash&&hud.cool>0;
-  return <button className={"pad-"+label} aria-label={label}
-    data-locked={cable&&hud.locked>0} data-cooling={cooling}
+  const pilot=hud.pilot;
+  const time=dash?hud.cool:cable&&pilot?hud.reload:0;
+  const cooling=time>0;
+  const action=pilot?(cable?"Fire":dash?"Dash":"Turn"):label;
+  return <button className={"pad-"+label} aria-label={action}
+    data-locked={!pilot&&cable&&hud.locked>0} data-cooling={cooling}
     onPointerDown={e=>{
       if(owner.current!==null)return;
       owner.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);
       e.currentTarget.dataset.held="";game.current?.key(code,true);
     }} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
-    {cable?<Scissors/>:dash?<ChevronsRight/>:<ArrowUp/>}
-    {cooling?hud.cool.toFixed(1):cable&&hud.locked?"Cut":label}
+    {pilot&&cable?<Crosshair/>:cable?<Scissors/>:dash?<ChevronsRight/>:<ArrowUp/>}
+    {cooling?time.toFixed(1):!pilot&&cable&&hud.locked?"Cut":action}
   </button>;
 }
 

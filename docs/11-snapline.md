@@ -46,7 +46,7 @@ The game starts at 55% volume on first interaction. The speaker toggles mute. Mo
 
 ## High-level design
 
-The root Next.js page loads the game engine on the client. The engine owns the input handlers, clock, rendering and audio. The React overlay receives snapshots for score, countdown, targets, dash cooldown and radar. The game works without the Express server, analytics, an account or a database. The previous game keeps its own storage and routes.
+The root Next.js page loads the game engine on the client. The engine owns the input handlers, rendering and audio. The React overlay receives snapshots for score, countdown, targets, dash cooldown and radar. Solo runs its simulation locally without a backend. In a room, Express runs the simulation and sends snapshots to all players over WebSockets. Both modes share the same movement and hit detection code. The [multiplayer design](12-rooms.md) covers controls, message flow, deployment and tests.
 
 Each level has a distinct 3D environment around the same circular play area. A fixed-step simulation handles planar movement and airborne poses. Three.js renders the rider and active environment with a lower-resolution reflected view for the deck. Sound comes from the simulation. The audio graph has no microphone input.
 
@@ -73,7 +73,7 @@ Paths are under `apps/web/src`.
 | `app/page.tsx`, `app/Snapline.tsx`, `app/snapline.css` | Route viewport, start screen, controls, HUD, pause and results |
 | `app/TouchRide.tsx`, `snapline/mobile.ts` | Per-finger pointer capture, stick dead zones, adaptive render resolution and reflection sizing |
 | `snapline/engine.ts` | Input capture, 60 Hz accumulator, pause on blur, best score and cleanup |
-| `snapline/run.ts` | Steering, momentum, jump, boundary reflection, drone motion, cable and scoring |
+| `packages/contracts/src/run.ts` | Shared steering, momentum, jump, boundary reflection, drone motion, cable and scoring. The web module re-exports it. |
 | `snapline/scene.ts` | Chase camera, mirrored pass, moving drones, trail ribbons and impact particles |
 | `snapline/city.ts` | Seeded towers, illuminated signs, animated overhead transit, sky and reflective runway shaders |
 | `snapline/arenas.ts` | Level selection, batched scenery, drifting particles, foundry exhaust and rotating station rings |
@@ -135,4 +135,4 @@ No interval exceeded 100 ms. These short runs capture browser scheduling on one 
 
 ## Limits
 
-This is a solo game. The four arenas share the same collision boundary. Scenic structures and volcanic effects cannot damage or block the player. Touch provides steering, acceleration, jump, dash and cable controls. The audio is synthesized live. Browser signal levels cannot predict perceived loudness on a particular headset.
+The four arenas share the same collision boundary. Scenic structures and volcanic effects cannot damage or block the player. Pausing stops solo play. In a room, it releases local controls and the server keeps playing. The audio is synthesized live. Browser signal levels cannot predict perceived loudness on a particular headset.

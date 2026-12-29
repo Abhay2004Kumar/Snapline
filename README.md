@@ -1,6 +1,10 @@
 # SNAPLINE
 
-Run `npm.cmd run dev --workspace apps/web -- --hostname 127.0.0.1 --port 3000` from the repository root, then open [SNAPLINE](http://127.0.0.1:3000/). On a fresh checkout first install dependencies with `npm.cmd ci`. This game runs in Next.js without the API or MongoDB.
+Install dependencies with `npm.cmd ci` from the repository root. Run `npm.cmd run dev:rooms` and open [SNAPLINE](http://127.0.0.1:3000/). This starts Next.js and the local Express room service without MongoDB. For solo play alone, `npm.cmd run dev` also works.
+
+**Multiplayer** supports 2–7 players. Pick the arena, choose **Multiplayer**, enter a call sign and create a room. Share the six-character code. On the same computer, use a second browser window and a different name to join. For separate devices, use the [deployed game](docs/deploy.md). Each round draws one skater. Everyone else flies a drone. Keep moving, hold Space to fire and press E to face the skater. On touchscreens use **Fire** and **Turn**. The host can start a rematch with a fresh draw.
+
+**Solo** keeps the opening formation predictable. After the first approach, drones vary their speed and how they flank you on every run.
 
 **Choose one of four levels.** Skybreak starts at 12 drones in 75 seconds. Zero Hour requires 22 in 60. Hold Space and steer alongside a drone. Release on cyan to cut it. Ramming a drone costs one shield and breaks your chain. Dash through it with Shift for a safe kill or jump over it with E. Circle multiple drones before releasing for a chain. Cut a charging drone to cancel its attack. Avoid the red lines and jump shock rings. Losing all shields ends the run.
 

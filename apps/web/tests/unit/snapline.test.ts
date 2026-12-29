@@ -34,7 +34,7 @@ it("lands from a jump, enforces dash cooldown, and stops on timeout",()=>{
   simulate(r,c,silent);expect(r.time).toBe(final);
 });
 it.each(stages.map((stage,i)=>[stage.name,i] as const))("can clear %s by steering, cutting and dodging",(_,level)=>{
-  const r=newRun(level),c=controls();
+  const r=newRun(level,1),c=controls();
   let id=0;
   for(let i=0;i<r.stage.duration/step && !r.result;i++){
     const bot=r.drones.find(d=>d.id===id)??r.drones.reduce((a,b)=>distance(r,a)<distance(r,b)?a:b);

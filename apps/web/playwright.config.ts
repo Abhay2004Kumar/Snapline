@@ -12,10 +12,17 @@ export default defineConfig({
     {name:"chrome",use:{browserName:"chromium",channel:"chrome"}},
     {name:"firefox",use:{browserName:"firefox"}},
   ],
-  webServer:{
+  webServer:[{
     command:`npm run start -- --hostname 127.0.0.1 --port ${port}`,
     url:baseURL,
     reuseExistingServer:false,
     timeout:90000,
-  }
+  },{
+    command:"npm run rooms --workspace apps/api",
+    cwd:"../..",
+    env:{WEB_ORIGIN:baseURL,PORT:"4000"},
+    url:"http://127.0.0.1:4000/api/health",
+    reuseExistingServer:false,
+    timeout:30000,
+  }]
 });

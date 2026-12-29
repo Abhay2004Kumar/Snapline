@@ -1,6 +1,6 @@
 # Publish SNAPLINE on Vercel and the Express API on Render
 
-Both services use the same GitHub repository, `Abhay2004Kumar/Snapline`, on branch `main`. SNAPLINE at `/` runs in the browser. Scores, level and volume stay on the device. The Express service supports the archived After You sessions, feedback and reporting. Deploying it does not add cloud saves to SNAPLINE.
+Both services use the same GitHub repository, `Abhay2004Kumar/Snapline`, on branch `main`. Solo runs in the browser. Scores, level and volume stay on the device. The Express service hosts live rooms and the archived After You sessions, feedback and reporting. Each room lives in memory on one API instance. Restarting or redeploying the API ends active rooms.
 
 ## 1. Publish the deployment files
 
@@ -9,9 +9,13 @@ Run these commands in PowerShell from a checkout with dependencies installed. Ch
 ```powershell
 Set-Location D:\coding\Game_trial
 git status --short --branch
-git add -- apps/api/src/listen.ts apps/web/next.config.ts render.yaml docs/deploy.md
+git add -- apps/api/package.json apps/api/src/listen.ts apps/api/src/rooms.ts apps/api/src/rooms-local.ts apps/api/tests/rooms.test.ts
+git add -- apps/web/next.config.ts apps/web/playwright.config.ts apps/web/src/app/RoomPanel.tsx apps/web/src/app/Snapline.tsx apps/web/src/app/TouchRide.tsx apps/web/src/app/snapline.css
+git add -- apps/web/src/snapline/audio.ts apps/web/src/snapline/engine.ts apps/web/src/snapline/network.ts apps/web/src/snapline/run.ts apps/web/src/snapline/scene.ts
+git add -- apps/web/tests/e2e/multiplayer.spec.ts apps/web/tests/unit/rooms.test.ts apps/web/tests/unit/snapline.test.ts
+git add -- packages/contracts/package.json packages/contracts/src/room.ts packages/contracts/src/run.ts package.json package-lock.json render.yaml README.md docs/11-snapline.md docs/12-rooms.md docs/deploy.md
 git diff --cached --stat
-git commit -m "Configure Vercel routing and Render API deployment"
+git commit -m "Add live SNAPLINE rooms and varied solo drone movement"
 git push -u origin main
 ```
 
@@ -59,9 +63,11 @@ Once Render creates the service, open **Connect → Outbound**. Add the service'
 
 Copy the actual Render HTTPS service origin. In Vercel, open **Project → Settings → Environment Variables**. Set `API_ORIGIN` for **Production** to that origin, for example `https://your-service.onrender.com`. Omit `/api` and any trailing slash. Keep database credentials and reporting tokens exclusively on Render.
 
-Save the variable and redeploy production from the Vercel **Deployments** tab. Next.js builds its `/api/*` rewrite from this variable. If the Vercel production domain changes, update `WEB_ORIGIN` on Render as well.
+Save the variable and redeploy production from the Vercel **Deployments** tab. Next.js uses this value for the `/api/*` rewrite and embeds its public origin in the game bundle. The browser connects directly to `wss://your-service.onrender.com/live` on the same API service. If the Vercel production domain changes, update `WEB_ORIGIN` on Render as well.
 
 ## 5. Verify
+
+Open the same production URL on two devices. Create a room, join with its code, and start a match. Both devices should see the same countdown with opposite roles. A successful upgrade to `/live` appears as HTTP 101 in the browser Network panel. If the upgrade fails, check both origins and that the deployed API includes the room code. The HTTP checks below cover the API and rewrite separately.
 
 ```powershell
 $web = (Read-Host "Vercel production origin").TrimEnd('/')
